@@ -1,21 +1,21 @@
-# 1. 站点基础配置（核心，适配中文+本地预览）
-baseURL = "https://hswww.com/"  # 本地预览不用改，部署时替换
-languageCode = "zh-CN"          # 修正：改成中文（原是en-us，会导致中文排版问题）
+# 核心修正：改成你当前 Vercel 生产域名（不是 hswww.com，还没绑定自定义域名）
+baseURL = "https://hswww.vercel.app/"
+languageCode = "zh-CN"          
 title = "我的 LofiCode 博客"
 theme = "loficode"
-defaultContentLanguage = "zh"   # 取消注释：强制中文渲染
+defaultContentLanguage = "zh"   
+hasCJKLanguage = true  # 新增：优化中文排版（避免文字挤在一起）
+staticDir = "static"    # 新增：明确静态资源目录，确保CSS/JS能找到
 
-# 2. LofiCode 主题专属配置（修复核心报错）
+# 2. LofiCode 主题专属配置
 [params]
-  cover = "images/天空.png"     # 修正：路径是images（原是image，少了s）
+  cover = "images/天空.png"     # 已修正：images（带s）
   subtitle = "代码与生活，都可以慢一点"
   
-  # 核心修复：author改成对象格式（解决image字段报错）
   [params.author]
-    name = "Ilya"               # 你的昵称保留不变
-    # 头像可选，暂时注释，避免报错
-    # image = "images/avatar.png"
-  
+    name = "Ilya"               
+    # image = "images/avatar.png"  # 暂时注释，避免找不到头像报错
+
   colorScheme = "auto"
   hideNav = false
   font = "sans-serif"
